@@ -49,5 +49,5 @@ Clients need this mod and the same `startup_scripts`. Material and modifier name
 ### Known limitations
 
 - New materials on worn armor are only tinted by color; there is no material-specific worn texture.
-- Tools tagged `special` or `ancient` have no tool page in Tinker's Gadgetry.
+- Tools tagged `special` or `ancient` have no tool page in Tinker's Gadgetry (fixed in the next version, not released yet).
 - The Tinker Station preview runs server stat events on the client thread; handlers must not depend on world state.

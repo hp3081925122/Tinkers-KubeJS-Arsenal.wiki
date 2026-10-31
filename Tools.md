@@ -104,7 +104,7 @@ ArsenalToolEvents.data(event => {
 |---|---|
 | `small` | Materials and You; Encyclopedia small tools |
 | `broad` | Mighty Smelting; Encyclopedia broad tools |
-| `special` / `ancient` | Encyclopedia staffs / ancient tools (Tinker's Gadgetry lists them too, but its tool pages are not generated yet) |
+| `special` / `ancient` | Encyclopedia staffs / ancient tools (Tinker's Gadgetry lists them too; its tool pages are generated from the next version, not released yet) |
 
 Without any of these tags the tool has no book page. Languages without `.bookText` show only the name and parts.
 
