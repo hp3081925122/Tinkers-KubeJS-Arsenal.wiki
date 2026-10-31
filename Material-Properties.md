@@ -114,7 +114,7 @@ ArsenalMaterialEvents.data(event => {
 - Data is generated for every material that has properties, for every stat type that has a formula, unless the material excludes that stat type. So a material with properties can be made into every part whose stat type has a formula.
 - Fields written by hand win: if the material's stats already contain `melee_attack`, the formula does not change it and only fills the missing fields.
 - Replace mode (`.replaceStats()`) does the opposite: for every stat type that has a formula and is not excluded, the material's hand-written stats (including those from other data packs) are dropped and only the formula result is used. Traits and part bonuses are not affected and are still added on top.
-- Traits from formulas are added on top of the material's existing traits for that stat type. The material's default traits are kept. If the same trait is already there, the higher level is used.
+- Traits from formulas are added on top of the material's existing traits for that stat type. The material's default traits are kept. If the same trait is already there, the levels are added together (part formula traits work the same way).
 - To write a stat type completely by hand for one material, write all of its fields and add `.excludeFormula(...)` for it.
 - Stat types themselves cannot be defined by a data pack. They must be registered at startup, because clients need them to read material stats. Use built-in stat types or [Stat Types](Stat-Types).
 
