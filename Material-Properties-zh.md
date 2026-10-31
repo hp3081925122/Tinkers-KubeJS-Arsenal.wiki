@@ -100,7 +100,7 @@ ArsenalMaterialEvents.data(event => {
 
 ```js
 ArsenalMaterialEvents.data(event => {
-  event.partFormula('tconstruct:pickaxe_head')
+  event.partFormula('tconstruct:pick_head')
     .stat('attack_damage', { hardness: 0.5 })
     .stat('mining_speed', 'percent', { density: -0.02, min: -0.5 })
     .trait('tconstruct:lustrous', { hardness: 0.2 }, 2)
@@ -162,7 +162,7 @@ ArsenalMaterialEvents.data(event => {
 }
 ```
 
-**部件公式**按部件物品 ID 命名，路径为 `data/<命名空间>/tinkering/part_formulas/<路径>.json`，例如 `data/tconstruct/tinkering/part_formulas/pickaxe_head.json`：
+**部件公式**按部件物品 ID 命名，路径为 `data/<命名空间>/tinkering/part_formulas/<路径>.json`，例如 `data/tconstruct/tinkering/part_formulas/pick_head.json`：
 
 ```json
 {

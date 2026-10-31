@@ -88,7 +88,7 @@ Stat formulas are shared by every part of a stat type: a pickaxe head and a broa
 
 ```js
 ArsenalMaterialEvents.data(event => {
-  event.partFormula('tconstruct:pickaxe_head')
+  event.partFormula('tconstruct:pick_head')
     .stat('attack_damage', { hardness: 0.5 })
     .stat('mining_speed', 'percent', { density: -0.02, min: -0.5 })
     .trait('tconstruct:lustrous', { hardness: 0.2 }, 2)
@@ -149,7 +149,7 @@ Stat formula, named after the stat type ID: `data/<namespace>/tinkering/stat_for
 }
 ```
 
-Part formula, named after the part item ID: `data/<namespace>/tinkering/part_formulas/<path>.json`, for example `data/tconstruct/tinkering/part_formulas/pickaxe_head.json`
+Part formula, named after the part item ID: `data/<namespace>/tinkering/part_formulas/<path>.json`, for example `data/tconstruct/tinkering/part_formulas/pick_head.json`
 
 ```json
 {
