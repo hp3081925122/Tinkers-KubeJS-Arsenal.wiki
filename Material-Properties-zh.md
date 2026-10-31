@@ -118,7 +118,7 @@ ArsenalMaterialEvents.data(event => {
 - **生效条件**：
   - 部件所用的材料没有三围时，不加成；
   - 只对按部件定义的工具生效。
-- **显示**：组装好的工具和工匠站预览里能看到加成；部件物品的提示框会列出"部件加成"（按部件倍率 1 显示）。三围本身不在游戏里显示。
+- **显示**：组装好的工具和工匠站预览里能看到加成。部件物品的提示框里（按部件倍率 1 显示）：加成的词条和材料词条列在一起，同一个词条合并为两者等级之和；属性加成在按住 Shift 时显示，与已有属性相同的直接显示合并后的数值，开启高级提示框（F3+H）时显示原值并在括号里显示加成。三围本身不在游戏里显示。
 - **已有工具**：已经做好的工具，要在重新加载时才会重算，比如重新进入世界或区块重新加载。
 
 ## 规则
@@ -133,16 +133,23 @@ ArsenalMaterialEvents.data(event => {
 
 上面的 KubeJS 方法只是生成下面这些文件，所以用数据包写，结果完全相同。
 
-**材料三围**按材料 ID 命名，路径为 `data/<命名空间>/tinkering/material_properties/<路径>.json`：
+**材料三围**写在匠魂的材料属性文件里，路径为 `data/<命名空间>/tinkering/materials/stats/<路径>.json`，与 `stats` 并列的 `properties` 字段。只写 `properties` 不写 `stats` 也可以；多个数据包会按优先级逐键合并，给已有材料加三围不会覆盖它原有的属性：
 
 ```json
 {
-  "hardness": 4,
-  "density": 5,
-  "toughness": 9,
-  "exclude": ["tconstruct:limb"]
+  "properties": {
+    "hardness": 4,
+    "density": 5,
+    "toughness": 9,
+    "exclude": ["tconstruct:limb"]
+  },
+  "stats": {
+    "tconstruct:head": { "melee_attack": 10 }
+  }
 }
 ```
+
+`properties` 里还可以写 `"replace": true`（目前只能用数据包写）：凡是有属性公式且没被排除的属性类型，丢弃该材料的手写属性，只用公式的结果。
 
 **属性公式**按属性类型 ID 命名，路径为 `data/<命名空间>/tinkering/stat_formulas/<路径>.json`，例如 `data/tconstruct/tinkering/stat_formulas/head.json`：
 

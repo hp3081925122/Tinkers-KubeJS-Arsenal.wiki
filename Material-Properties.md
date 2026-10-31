@@ -105,7 +105,7 @@ ArsenalMaterialEvents.data(event => {
 - Values are multiplied by the part's scale in the tool definition, the same way as material stats.
 - A part made from a material without properties gets no bonus.
 - Only tools defined with parts get part bonuses.
-- The bonus shows on the finished tool and in the Tinker Station preview. The part item's tooltip lists it under "Part bonus" (at scale 1). The properties themselves are not shown in game.
+- The bonus shows on the finished tool and in the Tinker Station preview. On the part item's tooltip (at scale 1), bonus traits are listed with the material traits, and the same trait is merged into one line with the levels added together. Stat bonuses show while holding Shift: a bonus on a stat that is already listed is merged into that line as the final value, and with advanced tooltips (F3+H) the line shows the original value with the bonus in brackets. The properties themselves are not shown in game.
 - Existing tools are recalculated when they are loaded again, for example after rejoining or reloading the chunk.
 
 ## Rules
@@ -120,16 +120,23 @@ ArsenalMaterialEvents.data(event => {
 
 The KubeJS methods above only generate these files, so a data pack gives exactly the same result.
 
-Material properties, named after the material ID: `data/<namespace>/tinkering/material_properties/<path>.json`
+Material properties go in the Tinkers' material stats file, `data/<namespace>/tinkering/materials/stats/<path>.json`, as a `properties` field next to `stats`. A file may contain only `properties`. Files from several data packs are merged key by key in priority order, so adding properties to an existing material does not replace its stats.
 
 ```json
 {
-  "hardness": 4,
-  "density": 5,
-  "toughness": 9,
-  "exclude": ["tconstruct:limb"]
+  "properties": {
+    "hardness": 4,
+    "density": 5,
+    "toughness": 9,
+    "exclude": ["tconstruct:limb"]
+  },
+  "stats": {
+    "tconstruct:head": { "melee_attack": 10 }
+  }
 }
 ```
+
+`properties` may also contain `"replace": true` (data packs only for now): for every stat type that has a formula and is not excluded, the material's hand-written stats are dropped and only the formula result is used.
 
 Stat formula, named after the stat type ID: `data/<namespace>/tinkering/stat_formulas/<path>.json`, for example `data/tconstruct/tinkering/stat_formulas/head.json`
 
