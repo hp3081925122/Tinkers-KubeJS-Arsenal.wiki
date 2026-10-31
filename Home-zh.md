@@ -33,6 +33,7 @@
 | [工具](Tools-zh) | 注册新工具和剑，设置数值、范围挖掘、手册页 |
 | [弓弩与护甲](Ranged-and-Armor-zh) | 弓、弩、护甲、护甲套 |
 | [词条](Modifiers-zh) | 新词条、词条事件、全局工具属性、`ArsenalTool` 查询 |
+| [事件与工具速查](Events-and-Utilities-zh) | 全部事件与全局工具类一览 |
 | [贴图](Textures-zh) | 需要画哪些贴图、放在哪里 |
 | [常见问题](FAQ-zh) | 限制与排错 |
 

@@ -9,6 +9,7 @@
 - [Tools](Tools)
 - [Ranged and Armor](Ranged-and-Armor)
 - [Modifiers](Modifiers)
+- [Events and Utilities](Events-and-Utilities)
 - [Textures](Textures)
 - [FAQ](FAQ)
 
@@ -23,5 +24,6 @@
 - [工具](Tools-zh)
 - [弓弩与护甲](Ranged-and-Armor-zh)
 - [词条](Modifiers-zh)
+- [事件与工具速查](Events-and-Utilities-zh)
 - [贴图](Textures-zh)
 - [常见问题](FAQ-zh)

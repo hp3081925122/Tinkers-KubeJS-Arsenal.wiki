@@ -33,6 +33,7 @@ Without writing any Java, you can:
 | [Tools](Tools) | Registering tools and swords, stats, area mining, book pages |
 | [Ranged and Armor](Ranged-and-Armor) | Bows, crossbows, armor and armor sets |
 | [Modifiers](Modifiers) | New modifiers, modifier events, global tool stats, `ArsenalTool` queries |
+| [Events and Utilities](Events-and-Utilities) | Every event and global utility at a glance |
 | [Textures](Textures) | Which textures you need and where they go |
 | [FAQ](FAQ) | Limitations and troubleshooting |
 
