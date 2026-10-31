@@ -10,7 +10,7 @@ Without writing any Java, you can:
 - define new materials with stats, traits, colors and generated part textures, live-reloadable with `/reload`;
 - register new material stat types, new part shapes (casts and recipes generated for you) and new modular tools;
 - define new modifiers and listen to melee, hit, mining and damage events per modifier;
-- register bows, crossbows, armor and armor sets (in development, not released yet).
+- register bows, crossbows, armor and armor sets.
 
 ## Requirements
 
@@ -31,7 +31,7 @@ Without writing any Java, you can:
 | [Stat Types](Stat-Types) | Registering new material stat types |
 | [Parts](Parts) | Registering new part shapes |
 | [Tools](Tools) | Registering tools and swords, stats, area mining, book pages |
-| [Ranged and Armor](Ranged-and-Armor) | Bows, crossbows, armor and armor sets (in development) |
+| [Ranged and Armor](Ranged-and-Armor) | Bows, crossbows, armor and armor sets |
 | [Modifiers](Modifiers) | New modifiers, modifier events, global tool stats, `ArsenalTool` queries |
 | [Textures](Textures) | Which textures you need and where they go |
 | [FAQ](FAQ) | Limitations and troubleshooting |

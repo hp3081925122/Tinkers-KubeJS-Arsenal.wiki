@@ -2,8 +2,6 @@
 
 # Ranged and Armor
 
-> In development, not released yet.
-
 Bows, crossbows and armor follow the [Tools](Tools) pattern: register the item in a startup script and write stats in `ArsenalToolEvents.data`. Only the differences are listed here.
 
 ## Bows and crossbows

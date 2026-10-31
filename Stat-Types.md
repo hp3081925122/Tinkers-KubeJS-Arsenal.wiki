@@ -55,7 +55,7 @@ The number of values must match the fields. Only materials with this stat can ma
 ## Display
 
 - Tooltips and the Tinker Station show each field as its tool stat name and value. `add`, `percent` and `multiply` use the colored Tinkers bonus format.
-- Tinkers books (in development, not released yet) get one material section per stat type. The section is titled with the stat type name and has one page per material with that stat. Each book covers the same tiers as Tinkers does:
+- Tinkers books get one material section per stat type. The section is titled with the stat type name and has one page per material with that stat. Each book covers the same tiers as Tinkers does:
 
 | Book | Materials |
 |---|---|
