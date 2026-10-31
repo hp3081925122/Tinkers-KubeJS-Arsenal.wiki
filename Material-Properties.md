@@ -82,6 +82,32 @@ Field names of built-in stat types:
 
 Script stat types use the field names from `.field(name, ...)` in [Stat Types](Stat-Types).
 
+## Part formulas
+
+Stat formulas are shared by every part of a stat type: a pickaxe head and a broad axe head both use `head`. A part formula adds a bonus for one specific part item on top of that, based on the properties of the material the part is made of. It works for any part, including Tinkers' Construct's own parts.
+
+```js
+ArsenalMaterialEvents.data(event => {
+  event.partFormula('tconstruct:pickaxe_head')
+    .stat('attack_damage', { hardness: 0.5 })
+    .stat('mining_speed', 'percent', { density: -0.02, min: -0.5 })
+    .trait('tconstruct:lustrous', { hardness: 0.2 }, 2)
+})
+```
+
+| Method | Meaning |
+|---|---|
+| `event.partFormula(partItem)` | Start a formula for a part item |
+| `.stat(toolStat, coefficients)` | Add the calculated value to a tool stat |
+| `.stat(toolStat, operation, coefficients)` | Operation is `base`, `add`, `percent` or `multiply`, the same as [Stat Types](Stat-Types) fields |
+| `.trait(modifier, coefficients)` / `.trait(modifier, coefficients, max)` | Give the tool a trait; level is the score rounded down, not added below 1 |
+
+- Values are multiplied by the part's scale in the tool definition, the same way as material stats.
+- A part made from a material without properties gets no bonus.
+- Only tools defined with parts get part bonuses.
+- The bonus shows on the finished tool and in the Tinker Station preview. The part item's own tooltip still shows only the material stats.
+- Existing tools are recalculated when they are loaded again, for example after rejoining or reloading the chunk.
+
 ## Rules
 
 - Data is generated for every material that has properties, for every stat type that has a formula, unless the material excludes that stat type. So a material with properties can be made into every part whose stat type has a formula.
@@ -119,6 +145,20 @@ Stat formula, named after the stat type ID: `data/<namespace>/tinkering/stat_for
   },
   "traits": [
     { "modifier": "tconstruct:reinforced", "level": { "toughness": 0.25 }, "max": 5 }
+  ]
+}
+```
+
+Part formula, named after the part item ID: `data/<namespace>/tinkering/part_formulas/<path>.json`, for example `data/tconstruct/tinkering/part_formulas/pickaxe_head.json`
+
+```json
+{
+  "stats": [
+    { "stat": "tconstruct:attack_damage", "op": "add", "value": { "hardness": 0.5 } },
+    { "stat": "tconstruct:mining_speed", "op": "percent", "value": { "density": -0.02, "min": -0.5 } }
+  ],
+  "traits": [
+    { "modifier": "tconstruct:lustrous", "level": { "hardness": 0.2 }, "max": 2 }
   ]
 }
 ```

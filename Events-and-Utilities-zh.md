@@ -48,7 +48,7 @@
 | 事件 | 入口方法 |
 |---|---|
 | `ArsenalMaterialEvents.statTypes` | `event.create(id)` |
-| `ArsenalMaterialEvents.data` | `event.create(id)` 新建材料；`event.extend(id)` 给已有材料追加属性；`event.statFormula(属性类型)` 写属性公式 |
+| `ArsenalMaterialEvents.data` | `event.create(id)` 新建材料；`event.extend(id)` 给已有材料追加属性；`event.statFormula(属性类型)` 写属性公式；`event.partFormula(部件物品)` 写部件公式 |
 | `ArsenalMaterialEvents.tags` | `event.create(id)`，再 `.add(material)` / `.addAll(...)` / `.addOptional(material)` / `.replace(true)` |
 | `ArsenalMaterialEvents.assets` | `event.create(id)` |
 | `ArsenalToolEvents.armorSets` | `event.create(id)` |

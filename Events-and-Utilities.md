@@ -48,7 +48,7 @@ These events only create definitions; the chained methods are on each linked pag
 | Event | Entry |
 |---|---|
 | `ArsenalMaterialEvents.statTypes` | `event.create(id)` |
-| `ArsenalMaterialEvents.data` | `event.create(id)` for a new material; `event.extend(id)` to add stats to an existing one; `event.statFormula(statType)` for stat formulas |
+| `ArsenalMaterialEvents.data` | `event.create(id)` for a new material; `event.extend(id)` to add stats to an existing one; `event.statFormula(statType)` for stat formulas; `event.partFormula(partItem)` for part formulas |
 | `ArsenalMaterialEvents.tags` | `event.create(id)`, then `.add(material)` / `.addAll(...)` / `.addOptional(material)` / `.replace(true)` |
 | `ArsenalMaterialEvents.assets` | `event.create(id)` |
 | `ArsenalToolEvents.armorSets` | `event.create(id)` |

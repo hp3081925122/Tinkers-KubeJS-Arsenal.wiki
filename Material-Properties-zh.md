@@ -94,6 +94,33 @@ ArsenalMaterialEvents.data(event => {
 
 脚本注册的属性类型，字段名就是[材料属性类型](Stat-Types-zh)里 `.field(name, ...)` 中的名字。
 
+## 部件公式
+
+属性公式是按属性类型生效的：镐头和宽斧头都用 `head` 的公式，算出来一样。部件公式在此基础上，为某一个具体的部件，按它所用材料的三围额外加成。匠魂原版的部件也可以写。
+
+```js
+ArsenalMaterialEvents.data(event => {
+  event.partFormula('tconstruct:pickaxe_head')
+    .stat('attack_damage', { hardness: 0.5 })
+    .stat('mining_speed', 'percent', { density: -0.02, min: -0.5 })
+    .trait('tconstruct:lustrous', { hardness: 0.2 }, 2)
+})
+```
+
+| 方法 | 作用 |
+|---|---|
+| `event.partFormula(部件物品)` | 给某个部件物品写公式 |
+| `.stat(工具属性, 系数)` | 把算出的值加到工具属性上 |
+| `.stat(工具属性, 运算方式, 系数)` | 运算方式为 `base`、`add`、`percent` 或 `multiply`，含义与[材料属性类型](Stat-Types-zh)的字段一致 |
+| `.trait(词条, 系数)` / `.trait(词条, 系数, 上限)` | 给工具添加特性；等级为分数向下取整，小于 1 时不添加 |
+
+- **部件倍率**：算出的值会乘上工具定义中该部件的倍率，和材料属性的处理方式相同。
+- **生效条件**：
+  - 部件所用的材料没有三围时，不加成；
+  - 只对按部件定义的工具生效。
+- **显示**：组装好的工具和工匠站预览里能看到加成；部件物品自身的提示框仍只显示材料属性。
+- **已有工具**：已经做好的工具，要在重新加载时才会重算，比如重新进入世界或区块重新加载。
+
 ## 规则
 
 - **生成范围**：凡是填了三围的材料，对每个写了公式的属性类型都会生成数据（被 `exclude` 排除的除外）。也就是说，填了三围的材料能做所有"属性类型有公式"的部件。
@@ -131,6 +158,20 @@ ArsenalMaterialEvents.data(event => {
   },
   "traits": [
     { "modifier": "tconstruct:reinforced", "level": { "toughness": 0.25 }, "max": 5 }
+  ]
+}
+```
+
+**部件公式**按部件物品 ID 命名，路径为 `data/<命名空间>/tinkering/part_formulas/<路径>.json`，例如 `data/tconstruct/tinkering/part_formulas/pickaxe_head.json`：
+
+```json
+{
+  "stats": [
+    { "stat": "tconstruct:attack_damage", "op": "add", "value": { "hardness": 0.5 } },
+    { "stat": "tconstruct:mining_speed", "op": "percent", "value": { "density": -0.02, "min": -0.5 } }
+  ],
+  "traits": [
+    { "modifier": "tconstruct:lustrous", "level": { "hardness": 0.2 }, "max": 2 }
   ]
 }
 ```
