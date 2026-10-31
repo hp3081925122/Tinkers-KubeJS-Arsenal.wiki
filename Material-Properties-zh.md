@@ -35,6 +35,7 @@ ArsenalMaterialEvents.data(event => {
 | `.properties(硬度, 密度, 韧性)` | 填写三围 |
 | `.properties({ ... })` | 按名字填写；额外的键作为自定义属性 |
 | `.excludeFormula(...属性类型)` | 这些属性类型不按公式生成 |
+| `.replaceStats()` | 替换模式：丢弃手写属性，只用公式结果（见下方说明） |
 
 没填的属性按 0 计算。
 
@@ -125,6 +126,7 @@ ArsenalMaterialEvents.data(event => {
 
 - **生成范围**：凡是填了三围的材料，对每个写了公式的属性类型都会生成数据（被 `exclude` 排除的除外）。也就是说，填了三围的材料能做所有"属性类型有公式"的部件。
 - **手写优先**：材料的属性里已经手写的字段保持不变，公式只补没写的字段。例如材料已写 `melee_attack`，公式就不会改它。
+- **替换模式**：用了 `.replaceStats()` 的材料反过来：凡是有公式且没被排除的属性类型，丢弃该材料的手写属性（包括其他数据包写的），只用公式的结果。特性和部件加成不受影响，仍在原有基础上叠加。
 - **特性合并**：公式算出的特性会加在该材料原有的特性上，默认特性不会丢。已有同一个词条时，取较高的等级。
 - **整份手写**：想给某个材料完全手写某个属性类型，就写全该类型的所有字段，再用 `.excludeFormula(...)` 排除它。
 - **属性类型本身不能用数据包定义**：客户端读取材料数值时需要它，所以必须在启动时注册。请使用内置属性类型，或在[材料属性类型](Stat-Types-zh)里注册。
@@ -149,7 +151,7 @@ ArsenalMaterialEvents.data(event => {
 }
 ```
 
-`properties` 里还可以写 `"replace": true`（目前只能用数据包写）：凡是有属性公式且没被排除的属性类型，丢弃该材料的手写属性，只用公式的结果。
+`properties` 里写 `"replace": true` 即替换模式，对应 KubeJS 的 `.replaceStats()`。
 
 **属性公式**按属性类型 ID 命名，路径为 `data/<命名空间>/tinkering/stat_formulas/<路径>.json`，例如 `data/tconstruct/tinkering/stat_formulas/head.json`：
 

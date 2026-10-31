@@ -31,6 +31,7 @@ ArsenalMaterialEvents.data(event => {
 | `.properties(hardness, density, toughness)` | Set the three properties |
 | `.properties({ ... })` | Set properties by name; extra keys are custom properties |
 | `.excludeFormula(...statTypes)` | Do not generate data for these stat types from formulas |
+| `.replaceStats()` | Replace mode: drop hand-written stats and use only formula results (see below) |
 
 Missing properties count as 0.
 
@@ -112,6 +113,7 @@ ArsenalMaterialEvents.data(event => {
 
 - Data is generated for every material that has properties, for every stat type that has a formula, unless the material excludes that stat type. So a material with properties can be made into every part whose stat type has a formula.
 - Fields written by hand win: if the material's stats already contain `melee_attack`, the formula does not change it and only fills the missing fields.
+- Replace mode (`.replaceStats()`) does the opposite: for every stat type that has a formula and is not excluded, the material's hand-written stats (including those from other data packs) are dropped and only the formula result is used. Traits and part bonuses are not affected and are still added on top.
 - Traits from formulas are added on top of the material's existing traits for that stat type. The material's default traits are kept. If the same trait is already there, the higher level is used.
 - To write a stat type completely by hand for one material, write all of its fields and add `.excludeFormula(...)` for it.
 - Stat types themselves cannot be defined by a data pack. They must be registered at startup, because clients need them to read material stats. Use built-in stat types or [Stat Types](Stat-Types).
@@ -136,7 +138,7 @@ Material properties go in the Tinkers' material stats file, `data/<namespace>/ti
 }
 ```
 
-`properties` may also contain `"replace": true` (data packs only for now): for every stat type that has a formula and is not excluded, the material's hand-written stats are dropped and only the formula result is used.
+`"replace": true` in `properties` turns on replace mode, the same as `.replaceStats()` in KubeJS.
 
 Stat formula, named after the stat type ID: `data/<namespace>/tinkering/stat_formulas/<path>.json`, for example `data/tconstruct/tinkering/stat_formulas/head.json`
 
