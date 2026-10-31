@@ -18,6 +18,7 @@
 |---|---|
 | Minecraft Forge 1.20.1 | 必需 |
 | Tinkers' Construct（含 Mantle） | 必需 |
+| HPTlib | 必需 |
 | KubeJS 2001.6.x（含 Rhino、Architectury） | 必需 |
 | ProbeJS | 可选，提供脚本补全 |
 
@@ -29,6 +30,7 @@
 | [配方](Recipes-zh) | 66 种匠魂配方的写法、金属批量配方 |
 | [材料](Materials-zh) | 新材料、给已有材料追加属性、材料标签、外观与变体 |
 | [材料属性类型](Stat-Types-zh) | 注册新的材料属性类型 |
+| [材料三围与公式](Material-Properties-zh) | 硬度、密度、韧性，按属性公式在 `/reload` 时自动算出材料数值 |
 | [部件](Parts-zh) | 注册新部件形状 |
 | [工具](Tools-zh) | 注册新工具和剑，设置数值、范围挖掘、手册页 |
 | [弓弩与护甲](Ranged-and-Armor-zh) | 弓、弩、护甲、护甲套 |

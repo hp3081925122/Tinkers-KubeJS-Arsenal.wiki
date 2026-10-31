@@ -18,6 +18,7 @@ Without writing any Java, you can:
 |---|---|
 | Minecraft Forge 1.20.1 | Required |
 | Tinkers' Construct (with Mantle) | Required |
+| HPTlib | Required |
 | KubeJS 2001.6.x (with Rhino and Architectury) | Required |
 | ProbeJS | Optional, provides script autocompletion |
 
@@ -29,6 +30,7 @@ Without writing any Java, you can:
 | [Recipes](Recipes) | All 66 recipe types, batch metal recipes |
 | [Materials](Materials) | New materials, extending existing materials, material tags, appearance and variants |
 | [Stat Types](Stat-Types) | Registering new material stat types |
+| [Material Properties](Material-Properties) | Hardness, density and toughness, with stat formulas calculated on `/reload` |
 | [Parts](Parts) | Registering new part shapes |
 | [Tools](Tools) | Registering tools and swords, stats, area mining, book pages |
 | [Ranged and Armor](Ranged-and-Armor) | Bows, crossbows, armor and armor sets |

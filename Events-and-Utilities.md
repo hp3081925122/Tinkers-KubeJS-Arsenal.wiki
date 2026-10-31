@@ -22,7 +22,7 @@ This page lists every event and global utility this mod gives KubeJS, with signa
 | Event | Script | By ID | When | Apply changes | See |
 |---|---|---|---|---|---|
 | `ArsenalMaterialEvents.statTypes` | startup | No | Startup | Restart the game | [Stat Types](Stat-Types) |
-| `ArsenalMaterialEvents.data` | server | No | Data load | `/reload` | [Materials](Materials), [Stat Types](Stat-Types) |
+| `ArsenalMaterialEvents.data` | server | No | Data load | `/reload` | [Materials](Materials), [Stat Types](Stat-Types), [Material Properties](Material-Properties) |
 | `ArsenalMaterialEvents.tags` | server | No | Data load | `/reload` | [Materials · Material tags](Materials) |
 | `ArsenalMaterialEvents.assets` | client | No | Client resource generation | `F3+T` | [Materials · Material variants](Materials) |
 | `ArsenalToolEvents.armorSets` | startup | No | Startup | Restart the game | [Ranged and Armor · Armor sets](Ranged-and-Armor) |
@@ -48,7 +48,7 @@ These events only create definitions; the chained methods are on each linked pag
 | Event | Entry |
 |---|---|
 | `ArsenalMaterialEvents.statTypes` | `event.create(id)` |
-| `ArsenalMaterialEvents.data` | `event.create(id)` for a new material; `event.extend(id)` to add stats to an existing one |
+| `ArsenalMaterialEvents.data` | `event.create(id)` for a new material; `event.extend(id)` to add stats to an existing one; `event.statFormula(statType)` for stat formulas |
 | `ArsenalMaterialEvents.tags` | `event.create(id)`, then `.add(material)` / `.addAll(...)` / `.addOptional(material)` / `.replace(true)` |
 | `ArsenalMaterialEvents.assets` | `event.create(id)` |
 | `ArsenalToolEvents.armorSets` | `event.create(id)` |

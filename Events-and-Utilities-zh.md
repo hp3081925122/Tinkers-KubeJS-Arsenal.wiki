@@ -22,7 +22,7 @@
 | 事件 | 脚本 | 按 ID 监听 | 何时触发 | 修改后生效 | 详见 |
 |---|---|---|---|---|---|
 | `ArsenalMaterialEvents.statTypes` | startup | 否 | 启动时 | 重启游戏 | [材料属性类型](Stat-Types-zh) |
-| `ArsenalMaterialEvents.data` | server | 否 | 加载数据时 | `/reload` | [材料](Materials-zh)、[材料属性类型](Stat-Types-zh) |
+| `ArsenalMaterialEvents.data` | server | 否 | 加载数据时 | `/reload` | [材料](Materials-zh)、[材料属性类型](Stat-Types-zh)、[材料三围与公式](Material-Properties-zh) |
 | `ArsenalMaterialEvents.tags` | server | 否 | 加载数据时 | `/reload` | [材料 · 材料标签](Materials-zh) |
 | `ArsenalMaterialEvents.assets` | client | 否 | 生成客户端资源时 | `F3+T` | [材料 · 材料变体](Materials-zh) |
 | `ArsenalToolEvents.armorSets` | startup | 否 | 启动时 | 重启游戏 | [弓弩与护甲 · 护甲套](Ranged-and-Armor-zh) |
@@ -48,7 +48,7 @@
 | 事件 | 入口方法 |
 |---|---|
 | `ArsenalMaterialEvents.statTypes` | `event.create(id)` |
-| `ArsenalMaterialEvents.data` | `event.create(id)` 新建材料；`event.extend(id)` 给已有材料追加属性 |
+| `ArsenalMaterialEvents.data` | `event.create(id)` 新建材料；`event.extend(id)` 给已有材料追加属性；`event.statFormula(属性类型)` 写属性公式 |
 | `ArsenalMaterialEvents.tags` | `event.create(id)`，再 `.add(material)` / `.addAll(...)` / `.addOptional(material)` / `.replace(true)` |
 | `ArsenalMaterialEvents.assets` | `event.create(id)` |
 | `ArsenalToolEvents.armorSets` | `event.create(id)` |
