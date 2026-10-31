@@ -105,7 +105,7 @@ ArsenalMaterialEvents.data(event => {
 - Values are multiplied by the part's scale in the tool definition, the same way as material stats.
 - A part made from a material without properties gets no bonus.
 - Only tools defined with parts get part bonuses.
-- The bonus shows on the finished tool and in the Tinker Station preview. The part item's own tooltip still shows only the material stats.
+- The bonus shows on the finished tool and in the Tinker Station preview. The part item's tooltip lists it under "Part bonus" (at scale 1). The properties themselves are not shown in game.
 - Existing tools are recalculated when they are loaded again, for example after rejoining or reloading the chunk.
 
 ## Rules
